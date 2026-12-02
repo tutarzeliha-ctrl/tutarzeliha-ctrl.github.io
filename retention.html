@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Retention Analytics - Zeliha Tutar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand fw-bold" href="../index.html"><i class="fas fa-chart-line"></i> Zeliha Tutar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="bg-light py-5">
+        <div class="container-lg">
+            <a href="../projects.html" class="text-decoration-none mb-3 d-inline-block"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+            <h1 class="display-5 fw-bold mb-3">E-Commerce Retention Analytics</h1>
+            <p class="lead text-muted mb-2">dbt (staging → marts) on DuckDB and BigQuery → customer mart → RFM, reverse-ETL export and Streamlit</p>
+            <span class="badge bg-secondary">Portfolio project · runs locally · synthetic data</span>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container-lg">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h2 class="h4 mb-3">What it does</h2>
+                    <p>dbt models turn synthetic e-commerce data (1,000 users, 5,000 orders) into <code>dim_customers</code>: lifetime value, recency and a churn flag measured at a fixed date. RFM segmentation, a reverse-ETL export and the Streamlit dashboard all read that one mart.</p>
+
+                    <h2 class="h4 mt-5 mb-3">Results (as of 2026-07-01)</h2>
+                    <ul>
+                        <li>Completed revenue €3,273,375; average order value €796.05; 82.2% of orders completed</li>
+                        <li>Churn 43.2% (no completed order in 180 days, or none at all)</li>
+                        <li>149 active customers approaching the churn threshold, lifetime value €543,570</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">How it is tested</h2>
+                    <ul>
+                        <li><code>dbt build</code> runs 4 models, 16 tests and a snapshot in GitHub Actions on every push</li>
+                        <li>Total LTV is reconciled against revenue computed directly from the raw source</li>
+                        <li>A test checks every churn flag against the written rule</li>
+                        <li>Both custom tests were checked against deliberate bugs and fail as expected</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">v2 changes</h2>
+                    <ul>
+                        <li>Fixed LTV: v1 staging set quantity, price and discount to constants, so LTV counted items</li>
+                        <li>One source of truth: a second Pandas copy of the mart, with a different churn rule, was removed</li>
+                        <li>Dashboard figures now come from the mart, not from a fixed amount per order</li>
+                        <li>Churn model removed: its label was built from two of its own inputs (target leakage)</li>
+                        <li>CI now runs <code>dbt build</code> instead of only printing a message</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">Limitations</h2>
+                    <ul>
+                        <li>Synthetic data; RFM thresholds are quartiles, not tuned to a business.</li>
+                        <li>v1 ran on BigQuery; v2 has been run on DuckDB only.</li>
+                        <li>The Slack summary has not been tested against a real webhook.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="project-card">
+                        <h3 class="h6 fw-bold mb-3">Links</h3>
+                        <a href="https://github.com/tutarzeliha-ctrl/ecommerce-retention-analytics" target="_blank" class="btn btn-primary w-100 mb-2"><i class="fab fa-github"></i> View code on GitHub</a>
+                        <a href="https://ecommerce-retention-analytics-zibke7ep3sa9zr2v3rbpxi.streamlit.app/" target="_blank" class="btn btn-outline-primary w-100 mb-2"><i class="fas fa-play"></i> Live demo (Streamlit)</a>
+                        <a href="https://youtu.be/Rz-U4KjB0ys" target="_blank" class="btn btn-outline-primary w-100 mb-2"><i class="fab fa-youtube"></i> Video walkthrough (v1)</a>
+                        <p class="small text-muted mt-3 mb-0">Setup steps are in the repository README.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-md-6"><p class="mb-0">&copy; 2026 Zeliha Tutar. All rights reserved.</p></div>
+                <div class="col-md-6 text-md-end">
+                    <a href="https://www.linkedin.com/in/zeliha-tutar/" class="text-light me-3">LinkedIn</a>
+                    <a href="https://github.com/tutarzeliha-ctrl" class="text-light me-3">GitHub</a>
+                    <a href="mailto:ttutarzeliha@gmail.com" class="text-light">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
