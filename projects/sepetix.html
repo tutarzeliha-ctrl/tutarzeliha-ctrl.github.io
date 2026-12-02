@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetix: dbt Analytics - Zeliha Tutar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-lg">
+            <a class="navbar-brand fw-bold" href="../index.html"><i class="fas fa-chart-line"></i> Zeliha Tutar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="bg-light py-5">
+        <div class="container-lg">
+            <a href="../projects.html" class="text-decoration-none mb-3 d-inline-block"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+            <h1 class="display-5 fw-bold mb-3">Sepetix: dbt Analytics</h1>
+            <p class="lead text-muted mb-2">Layered dbt project (staging → marts) on synthetic e-commerce orders · DuckDB and BigQuery</p>
+            <span class="badge bg-secondary">Portfolio project · runs locally · synthetic data</span>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container-lg">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h2 class="h4 mb-3">What it does</h2>
+                    <p>One staging model and five marts on 1,690 synthetic orders from 400 customers (2024–2025, Turkish status values mapped to English): repeat customers, churn segments, RFM segmentation, monthly cohort retention and category affinity. Recency is measured at a fixed date, so results are reproducible.</p>
+
+                    <h2 class="h4 mt-5 mb-3">Results (as of 2026-01-01)</h2>
+                    <ul>
+                        <li>1,374 of 1,690 orders delivered (81.3%); delivered revenue ₺4,146,447</li>
+                        <li>276 repeat customers; churn segments: Churned 221 · At Risk 60 · Dormant 53 · Active 48</li>
+                        <li>RFM: Loyal Customers (96) hold 50.5% of revenue, Champions (48) 26.8%</li>
+                        <li>23 monthly cohorts, average month-1 retention 36.0%</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">How it is tested</h2>
+                    <ul>
+                        <li><code>dbt build</code> runs 6 models and 33 tests in GitHub Actions on every push</li>
+                        <li>Every model has tests: keys, allowed values, and a custom <code>positive_value</code> test</li>
+                        <li>Lifetime value is reconciled against revenue computed directly from the raw source</li>
+                        <li>Each custom test was checked against a deliberate bug and fails as expected</li>
+                        <li>CI regenerates the seeded data file and fails if it differs from the committed one</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">v2 changes</h2>
+                    <ul>
+                        <li>A dbt source replaces a hard-coded BigQuery table path, so the project runs anywhere</li>
+                        <li>A one-row demo chain and dbt example models, which broke the build, were removed</li>
+                        <li><code>CURRENT_DATE</code> replaced by a fixed <code>as_of_date</code></li>
+                        <li>Category affinity computed for every pair instead of seven hand-written ones</li>
+                    </ul>
+
+                    <h2 class="h4 mt-5 mb-3">Limitations</h2>
+                    <ul>
+                        <li>Synthetic data; segment thresholds are illustrative.</li>
+                        <li>v1 ran on BigQuery; v2 has been run on DuckDB only.</li>
+                        <li>Category affinity counts customers who bought both categories at any time, not in the same basket.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <div class="project-card">
+                        <h3 class="h6 fw-bold mb-3">Links</h3>
+                        <a href="https://github.com/tutarzeliha-ctrl/sepetix-dbt-analytics" target="_blank" class="btn btn-primary w-100 mb-2"><i class="fab fa-github"></i> View code on GitHub</a>
+                        <p class="small text-muted mt-3 mb-0">Setup steps are in the repository README.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-md-6"><p class="mb-0">&copy; 2026 Zeliha Tutar. All rights reserved.</p></div>
+                <div class="col-md-6 text-md-end">
+                    <a href="https://www.linkedin.com/in/zeliha-tutar/" class="text-light me-3">LinkedIn</a>
+                    <a href="https://github.com/tutarzeliha-ctrl" class="text-light me-3">GitHub</a>
+                    <a href="mailto:ttutarzeliha@gmail.com" class="text-light">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
