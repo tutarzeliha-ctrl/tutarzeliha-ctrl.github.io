@@ -35,7 +35,7 @@
         <div class="container-lg">
             <!-- FLAGSHIP -->
             <div class="mb-5">
-                <h2 class="h3 mb-4 pb-3 border-bottom">Flagship project</h2>
+                <h2 class="h3 mb-4 pb-3 border-bottom">Flagship projects</h2>
                 <div class="project-card">
                     <div class="project-icon"><i class="fas fa-stream"></i></div>
                     <h5>Real-Time CDC Lakehouse</h5>
@@ -58,6 +58,29 @@
                         <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
                         <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v1.6" target="_blank" class="btn btn-sm btn-outline-primary">v1.6 release</a>
                         <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530941389451362304/" target="_blank" class="btn btn-sm btn-outline-primary">Demo video</a>
+                    </div>
+                </div>
+                <div class="project-card mt-4">
+                    <div class="project-icon"><i class="fas fa-cloud"></i></div>
+                    <h5>Cloud ELT Platform on GCP</h5>
+                    <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions, on Google Cloud (public thelook_ecommerce data)</p>
+                    <ul class="small mb-3">
+                        <li><strong>v0.1 Infrastructure:</strong> datasets, a least-privilege dbt identity and a budget, all in Terraform; dbt-runner was denied (403) writing raw and allowed writing ci, tested with its own identity.</li>
+                        <li><strong>v0.2 Load + dbt:</strong> partitioned raw layer (the same one-month query scans 58× less) and an incremental mart; a deliberately broken incremental filter ran "OK" and only the reconciliation test failed it.</li>
+                        <li><strong>v0.3 Keyless CI:</strong> GitHub Actions authenticates through Workload Identity Federation, no service account key; every run checks that dbt-runner still cannot write raw.</li>
+                        <li><strong>v0.3.1 Slim CI:</strong> production deploy on merge; a pull request built 10 of 28 nodes, reading unchanged models from production (<code>--defer</code>).</li>
+                        <li><strong>v0.4 Cost + rebuild:</strong> measured spend 0.28% of the free tier; a 10 GiB daily query cap refused a query when set to 0; all 30 resources destroyed and rebuilt from code without edits.</li>
+                    </ul>
+                    <div class="project-metrics">
+                        <span class="metric">Terraform, 30 resources</span>
+                        <span class="metric">Keyless CI</span>
+                        <span class="metric">Slim CI 10/28</span>
+                        <span class="metric">Destroy + rebuild tested</span>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                        <a href="projects/ecom-elt-platform.html" class="btn btn-sm btn-primary">View Details</a>
+                        <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform/releases/tag/v0.4" target="_blank" class="btn btn-sm btn-outline-primary">v0.4 release</a>
                     </div>
                 </div>
             </div>
