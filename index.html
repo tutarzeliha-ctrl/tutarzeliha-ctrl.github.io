@@ -41,9 +41,9 @@
                         Analytics Engineer
                     </h2>
                     <p class="lead text-light mb-4">
-                        Analytics engineer building tested, monitored pipelines, from PostgreSQL
-                        change data capture through dbt models to Airflow checks.
-                        8+ years in e-commerce operations.
+                        Analytics engineer who builds data pipelines and proves they hold: CDC
+                        crash-tested at every step of its commit path, cloud infrastructure rebuilt
+                        from Terraform, an LLM assistant scored on evals. 8+ years in e-commerce operations.
                     </p>
 
                     <!-- Tech Stack Badges -->
@@ -53,8 +53,8 @@
                         <span class="badge bg-info">dbt</span>
                         <span class="badge bg-info">BigQuery</span>
                         <span class="badge bg-info">Airflow</span>
-                        <span class="badge bg-info">Snowflake</span>
-                        <span class="badge bg-info">Databricks</span>
+                        <span class="badge bg-info">Terraform</span>
+                        <span class="badge bg-info">GCP</span>
                         <span class="badge bg-info">Kafka</span>
                         <span class="badge bg-info">Debezium</span>
                         <span class="badge bg-info">DuckDB</span>
@@ -93,8 +93,8 @@
                             <p class="text-light">E-commerce operations</p>
                         </div>
                         <div class="stat-box">
-                            <h3 class="text-white">11</h3>
-                            <p class="text-light">Projects with public code</p>
+                            <h3 class="text-white">6,000/6,000 rows</h3>
+                            <p class="text-light">After forced crashes, no loss or duplicates</p>
                         </div>
                         <div class="stat-box">
                             <h3 class="text-white">dbt + BigQuery</h3>
@@ -118,55 +118,56 @@
                             <i class="fas fa-stream"></i>
                         </div>
                         <h5>Real-Time CDC Lakehouse</h5>
-                        <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow (local Docker). Seven releases, each with a written test record.</p>
+                        <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow (local Docker). Benchmarked, overloaded and crash-tested in the v2.0 series.</p>
                         <div class="project-metrics">
-                            <span class="metric">Debezium + Kafka CDC</span>
-                            <span class="metric">Failure-tested</span>
-                            <span class="metric">Dead letters + slot alerts</span>
-                            <span class="metric">53 tests in CI</span>
+                            <span class="metric">6.5× with micro-batching</span>
+                            <span class="metric">Backlog held in Kafka</span>
+                            <span class="metric">6,000/6,000 after crashes</span>
                         </div>
                         <div class="d-flex gap-2 flex-wrap mt-3">
                             <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse" target="_blank" class="btn btn-sm btn-outline-primary">GitHub →</a>
-                            <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v1.6" target="_blank" class="btn btn-sm btn-outline-secondary">v1.6 release</a>
-                            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530941389451362304/" target="_blank" class="btn btn-sm btn-outline-secondary">Demo video</a>
+                            <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v2.0.4" target="_blank" class="btn btn-sm btn-outline-secondary">v2.0.4 release</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Sepetix -->
+                <!-- Project 2: ecom-elt-platform -->
                 <div class="col-md-4">
                     <div class="project-card h-100">
                         <div class="project-icon">
-                            <i class="fas fa-database"></i>
+                            <i class="fas fa-cloud"></i>
                         </div>
-                        <h5>Sepetix: dbt Analytics Pipeline</h5>
-                        <p class="small text-muted">dbt + BigQuery + Airflow on real e-commerce data</p>
+                        <h5>Cloud ELT Platform on GCP</h5>
+                        <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions on Google Cloud, with a MetricFlow metric layer.</p>
                         <div class="project-metrics">
-                            <span class="metric">dbt tests</span>
-                            <span class="metric">SCD Type-2 snapshot</span>
-                            <span class="metric">Airflow DAG</span>
+                            <span class="metric">58× less scanned</span>
+                            <span class="metric">Keyless CI</span>
+                            <span class="metric">Destroy + rebuild tested</span>
                         </div>
-                        <a href="https://github.com/tutarzeliha-ctrl/sepetix-dbt-analytics" target="_blank" class="btn btn-sm btn-outline-primary mt-3">
-                            View on GitHub →
-                        </a>
+                        <div class="d-flex gap-2 flex-wrap mt-3">
+                            <a href="projects/ecom-elt-platform.html" class="btn btn-sm btn-outline-primary">View Details →</a>
+                            <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform" target="_blank" class="btn btn-sm btn-outline-secondary">GitHub</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 3: Agentic Data Quality -->
+                <!-- Project 3: ask-the-metrics -->
                 <div class="col-md-4">
                     <div class="project-card h-100">
                         <div class="project-icon">
-                            <i class="fas fa-robot"></i>
+                            <i class="fas fa-comments"></i>
                         </div>
-                        <h5>Agentic Data Quality (prototype)</h5>
-                        <p class="small text-muted">Streamlit + Groq (LLM) + Pandas, synthetic data</p>
+                        <h5>ask-the-metrics</h5>
+                        <p class="small text-muted">Metric questions in plain English. An LLM (Groq) selects from metrics defined in dbt MetricFlow; it never writes SQL.</p>
                         <div class="project-metrics">
-                            <span class="metric">Rule-based checks first</span>
-                            <span class="metric">Live demo</span>
+                            <span class="metric">35/35 on two models</span>
+                            <span class="metric">Rankings with tie check</span>
+                            <span class="metric">No SQL from the model</span>
                         </div>
-                        <a href="projects/data-quality.html" class="btn btn-sm btn-outline-primary mt-3">
-                            View Details →
-                        </a>
+                        <div class="d-flex gap-2 flex-wrap mt-3">
+                            <a href="https://github.com/tutarzeliha-ctrl/ask-the-metrics" target="_blank" class="btn btn-sm btn-outline-primary">GitHub →</a>
+                            <a href="https://github.com/tutarzeliha-ctrl/ask-the-metrics/releases/tag/v0.3" target="_blank" class="btn btn-sm btn-outline-secondary">v0.3 release</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -197,7 +198,7 @@
                     <div class="skill-box">
                         <h6 class="fw-bold mb-3"><i class="fas fa-database text-primary"></i> Core Data Stack</h6>
                         <ul class="list-unstyled">
-                            <li>dbt</li>
+                            <li>dbt, dbt MetricFlow</li>
                             <li>BigQuery (GCP)</li>
                             <li>Airflow</li>
                         </ul>
@@ -215,11 +216,11 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="skill-box">
-                        <h6 class="fw-bold mb-3"><i class="fas fa-cloud text-primary"></i> Hands-on Exposure</h6>
+                        <h6 class="fw-bold mb-3"><i class="fas fa-cloud text-primary"></i> Cloud, CI &amp; LLM</h6>
                         <ul class="list-unstyled">
-                            <li>Snowflake, Databricks</li>
-                            <li>Apache Flink</li>
-                            <li>Groq API, LangChain</li>
+                            <li>Terraform, GCP IAM</li>
+                            <li>GitHub Actions (CI/CD)</li>
+                            <li>Groq API, LLM evals</li>
                         </ul>
                     </div>
                 </div>
