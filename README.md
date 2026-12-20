@@ -2,11 +2,11 @@
 
 Personal portfolio site for analytics and data engineering projects.
 
-**Live site:** https://tutarzeliha-ctrl.github.io
+Live site: https://tutarzeliha-ctrl.github.io
 
 ## Pages
 
-- `index.html`: home page with the featured projects
+- `index.html`: home page with the three flagship projects
 - `projects.html`: all projects; every card links to a public GitHub repository
 - `projects/`: one detail page per project (what it does, what is in the repo, limitations)
 - `about.html`: background and experience
@@ -14,14 +14,14 @@ Personal portfolio site for analytics and data engineering projects.
 - `css/style.css`: custom styles on top of Bootstrap 5
 - `assets/`: CV (PDF)
 
-## Featured project
+## Flagship projects
 
-[realtime-cdc-lakehouse](https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse):
-PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker.
+- [realtime-cdc-lakehouse](https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse): PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker.
+- [ecom-elt-platform](https://github.com/tutarzeliha-ctrl/ecom-elt-platform): Terraform → BigQuery → dbt → GitHub Actions on Google Cloud, with a MetricFlow metric layer and model serving.
+- [ask-the-metrics](https://github.com/tutarzeliha-ctrl/ask-the-metrics): answers business questions from the dbt metric layer, with an eval set.
 
 ## Notes
 
-The projects are portfolio work, built locally or on free tiers and mostly on
-synthetic data. Numbers appear on the site only where they were measured.
+The projects are portfolio work, built locally or on free tiers and mostly on synthetic or public sample data. Numbers appear on the site only where they were measured.
 
 Hosted with GitHub Pages from the `main` branch.
