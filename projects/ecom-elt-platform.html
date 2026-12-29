@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud ELT Platform on GCP - Zeliha Tutar</title>
+    <title>Cloud ELT Platform on GCP and Azure - Zeliha Tutar</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="../css/style.css" rel="stylesheet">
@@ -27,9 +27,9 @@
     <section class="bg-light py-5">
         <div class="container-lg">
             <a href="../projects.html" class="text-decoration-none mb-3 d-inline-block"><i class="fas fa-arrow-left"></i> Back to Projects</a>
-            <h1 class="display-5 fw-bold mb-3">Cloud ELT Platform on GCP</h1>
-            <p class="lead text-muted mb-2">Terraform · BigQuery · dbt · GitHub Actions · Power BI · Databricks · FastAPI · MLflow, on the public thelook_ecommerce dataset</p>
-            <span class="badge bg-secondary">Portfolio project · Google Cloud, free tier · public data</span>
+            <h1 class="display-5 fw-bold mb-3">Cloud ELT Platform on GCP and Azure</h1>
+            <p class="lead text-muted mb-2">Terraform · BigQuery · dbt · GitHub Actions · Power BI · Databricks · FastAPI · MLflow · Azure, on the public thelook_ecommerce dataset</p>
+            <span class="badge bg-secondary">Portfolio project · Google Cloud and Azure, free tiers · public data</span>
         </div>
     </section>
 
@@ -38,7 +38,7 @@
             <div class="row g-5">
                 <div class="col-lg-8">
                     <h2 class="h4 mb-3">What it does</h2>
-                    <p>An ELT platform whose every cloud resource is defined in Terraform: BigQuery datasets per layer, separate identities for loading and for dbt, a keyless connection from GitHub Actions, a bucket for dbt artifacts, a daily query cap and a budget alert. A loader copies four thelook_ecommerce tables into a partitioned raw layer; dbt builds four staging views and an incremental fact table with product cost and gross margin. On top of it: a metric layer in MetricFlow, a Power BI dashboard, a port to Databricks on Delta Lake, and a baseline return model served through an API and tracked in MLflow.</p>
+                    <p>An ELT platform whose every cloud resource is defined in Terraform: BigQuery datasets per layer, separate identities for loading and for dbt, a keyless connection from GitHub Actions, a bucket for dbt artifacts, a daily query cap and a budget alert. A loader copies four thelook_ecommerce tables into a partitioned raw layer; dbt builds four staging views and an incremental fact table with product cost and gross margin. On top of it: a metric layer in MetricFlow, a Power BI dashboard, a port to Databricks on Delta Lake, and a baseline return model served through an API and tracked in MLflow. The same least-privilege approach also runs on Azure: ADLS Gen2 storage, a Key Vault and the application's managed identity, all in Terraform, with a keyless GitHub Actions check of that identity's access.</p>
 
                     <h2 class="h4 mt-5 mb-3">Measured results</h2>
                     <ul>
@@ -51,6 +51,8 @@
                         <li>Power BI (v0.5.1): 6 of 6 dashboard values matched BigQuery SQL; 181,018 rows imported</li>
                         <li>Databricks port (v0.5.2): 4 of 4 row counts and 6 of 6 values matched BigQuery</li>
                         <li>Model API (v0.6): p50 6 ms, p95 8 ms over 1,000 sequential local requests</li>
+                        <li>Azure (v0.8): 12 resources applied in about 6 minutes, destroyed and rebuilt from code (06:11) with the same 4 access results</li>
+                        <li>Keyless CI on Azure (v0.8.1): run #3 and every run since pass 4 of 4 checks (2 allowed, 2 refused)</li>
                     </ul>
 
                     <h2 class="h4 mt-5 mb-3">How it is tested</h2>
@@ -61,6 +63,7 @@
                         <li>Pull requests run slim CI (<code>state:modified+ --defer</code>) against the production manifest; merges to main build production and publish a new manifest only if every test passed</li>
                         <li>Model API: 9 tests (valid input, 422 on bad input, 503 before a model loads), then a container smoke test in CI that checks the non-root user and one prediction; a deliberately broken commit turned CI red and the revert turned it green</li>
                         <li>Databricks: a re-run with the same input changes nothing (<code>MERGE</code>); a <code>CHECK</code> constraint rejects unknown statuses; a time-travel recovery drill restored a damaged table</li>
+                        <li>Azure: the application's identity writes to <code>raw</code> and reads one secret; listing <code>restricted</code> and reading <code>admin-api-key</code> are refused. A refusal only passes with the expected reason (<code>ForbiddenByRbac</code> for the vault), so a typo in a name, which fails with "not found", does not count. The same four checks run in GitHub Actions on every change to main.</li>
                     </ul>
 
                     <h2 class="h4 mt-5 mb-3">Decisions</h2>
@@ -70,24 +73,26 @@
                         <li>Monthly partitions, not daily: daily ones would hold a few hundred rows each, below BigQuery's 10 MB billing minimum</li>
                         <li>A cost brake that stops queries, not only a budget that sends e-mails</li>
                         <li>Models are promoted by moving an MLflow alias, so changing the served model needs no code change; MLflow stays out of the serving image</li>
+                        <li>On Azure, CI signs in as the application's own identity rather than a separate deploy identity: it checks access, it does not deploy, so it has exactly the application's two roles</li>
                     </ul>
 
                     <h2 class="h4 mt-5 mb-3">Limitations</h2>
                     <ul>
                         <li>Small data: every query is still billed at the 10 MB minimum, so the partition and slim CI savings prove the mechanism more than they save money.</li>
-                        <li>Terraform state is local; a remote backend is not set up yet.</li>
+                        <li>Terraform state is local on both clouds; a remote backend is not set up yet, which is also why CI does not run <code>terraform plan</code>.</li>
                         <li>The source is regenerated daily, so row counts change between loads; checks compare against today's source.</li>
                         <li>The budget alert e-mails have not been tested.</li>
                         <li>The return model is a baseline (test ROC AUC about 0.50): it shows the serving and tracking workflow, not a useful prediction.</li>
                         <li>MLflow tracking is local only, there is no automatic promotion gate, and latency was measured on one laptop.</li>
                         <li>The Databricks port runs as SQL in a notebook on Free Edition, not on a schedule; the dbt project does not run on Databricks.</li>
+                        <li>Azure is a free subscription in one region with no private networking: storage and the vault are reachable over the internet and protected only by Entra ID roles. The federated credential trusts the main branch only. The secrets are fake.</li>
                     </ul>
                 </div>
                 <div class="col-lg-4">
                     <div class="project-card">
                         <h3 class="h6 fw-bold mb-3">Links</h3>
                         <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform" target="_blank" class="btn btn-primary w-100 mb-2"><i class="fab fa-github"></i> View code on GitHub</a>
-                        <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform/releases" target="_blank" class="btn btn-outline-primary w-100 mb-2">Releases v0.1 to v0.5</a>
+                        <a href="https://github.com/tutarzeliha-ctrl/ecom-elt-platform/releases" target="_blank" class="btn btn-outline-primary w-100 mb-2">All releases</a>
                         <p class="small text-muted mt-3 mb-0">Every number on this page is recorded in the repository README, with the date it was measured.</p>
                     </div>
                 </div>
