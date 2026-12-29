@@ -137,13 +137,14 @@
                         <div class="project-icon">
                             <i class="fas fa-cloud"></i>
                         </div>
-                        <h5>Cloud ELT Platform on GCP</h5>
-                        <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions on Google Cloud, with a MetricFlow metric layer, Power BI, a Databricks port and a model served with FastAPI and MLflow.</p>
+                        <h5>Cloud ELT Platform on GCP and Azure</h5>
+                        <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions on Google Cloud, with a MetricFlow metric layer, Power BI, a Databricks port, a model served with FastAPI and MLflow, and the same least-privilege setup on Azure.</p>
                         <div class="project-metrics">
                             <span class="metric">58× less scanned</span>
                             <span class="metric">Keyless CI</span>
                             <span class="metric">Destroy + rebuild tested</span>
                             <span class="metric">FastAPI + MLflow</span>
+                            <span class="metric">Azure keyless CI 4/4</span>
                         </div>
                         <div class="d-flex gap-2 flex-wrap mt-3">
                             <a href="projects/ecom-elt-platform.html" class="btn btn-sm btn-outline-primary">View Details →</a>
@@ -161,8 +162,8 @@
                         <h5>ask-the-metrics</h5>
                         <p class="small text-muted">Metric questions in plain English. An LLM (Groq) selects from metrics defined in dbt MetricFlow; it never writes SQL.</p>
                         <div class="project-metrics">
-                            <span class="metric">35/35 on two models</span>
-                            <span class="metric">Rankings with tie check</span>
+                            <span class="metric">102-question eval with holdout</span>
+                            <span class="metric">32/32 on holdout</span>
                             <span class="metric">No SQL from the model</span>
                         </div>
                         <div class="d-flex gap-2 flex-wrap mt-3">

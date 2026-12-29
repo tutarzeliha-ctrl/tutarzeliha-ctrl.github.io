@@ -67,8 +67,8 @@
                 </div>
                 <div class="project-card mt-4">
                     <div class="project-icon"><i class="fas fa-cloud"></i></div>
-                    <h5>Cloud ELT Platform on GCP</h5>
-                    <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions on Google Cloud (public thelook_ecommerce data), with Power BI, a Databricks port and a served model</p>
+                    <h5>Cloud ELT Platform on GCP and Azure</h5>
+                    <p class="small text-muted">Terraform → BigQuery → dbt → GitHub Actions on Google Cloud (public thelook_ecommerce data), with Power BI, a Databricks port, a served model and the same least-privilege setup on Azure</p>
                     <ul class="small mb-3">
                         <li><strong>v0.1 Infrastructure:</strong> datasets, a least-privilege dbt identity and a budget, all in Terraform; dbt-runner was denied (403) writing raw and allowed writing ci, tested with its own identity.</li>
                         <li><strong>v0.2 Load + dbt:</strong> partitioned raw layer (the same one-month query scans 58× less) and an incremental mart; a deliberately broken incremental filter ran "OK" and only the reconciliation test failed it.</li>
@@ -80,6 +80,8 @@
                         <li><strong>v0.5.2 Databricks port:</strong> bronze / silver / gold on Delta Lake, reconciled with BigQuery (4 of 4 row counts, 6 of 6 values); idempotent <code>MERGE</code>, a <code>CHECK</code> constraint and a time-travel recovery drill.</li>
                         <li><strong>v0.6 Model serving:</strong> a baseline return model served with FastAPI in a non-root Docker image (p95 8 ms locally); 9 API tests and a container smoke test in CI.</li>
                         <li><strong>v0.7 MLflow:</strong> runs tracked and the best one registered; moving the <code>champion</code> alias changed the served model with no code change.</li>
+                        <li><strong>v0.8 Azure:</strong> ADLS Gen2, Key Vault and a managed identity in Terraform; the identity can write to one container and read one secret, and tests run as that identity were refused listing the other container and reading the other secret (<code>ForbiddenByRbac</code>); destroyed and rebuilt from code with the same results.</li>
+                        <li><strong>v0.8.1 Keyless CI on Azure:</strong> GitHub Actions signs in as the app's identity with OIDC, no stored secret, and checks 2 allowed and 2 refused actions on every change to main; the first two runs failed for real reasons (an OIDC subject with owner and repo IDs, and GitHub's <code>bash -e</code>), both fixed and documented.</li>
                     </ul>
                     <div class="project-metrics">
                         <span class="metric">Terraform, 30 resources</span>
@@ -88,6 +90,7 @@
                         <span class="metric">Destroy + rebuild tested</span>
                         <span class="metric">Databricks 6/6 match</span>
                         <span class="metric">FastAPI + MLflow</span>
+                        <span class="metric">Azure keyless CI 4/4</span>
                     </div>
                     <div class="d-flex gap-2 flex-wrap mt-3">
                         <a href="projects/ecom-elt-platform.html" class="btn btn-sm btn-primary">View Details</a>
@@ -104,10 +107,11 @@
                         <li><strong>v0.1 Safety + CI:</strong> hidden instructions are ignored and flagged (0 false alarms); CI runs offline tests and checks the eval set itself, with no API keys.</li>
                         <li><strong>v0.2 Rules file:</strong> metric definitions, default filters and prohibitions live in one <code>METRICS_CONTEXT.md</code> that the model reads on every question; 30 questions, both models 30/30.</li>
                         <li><strong>v0.3 Rankings:</strong> top-N answered by MetricFlow ordering, not by the model; ties at the cut are reported instead of silently dropped; 35 questions, gpt-oss-120b and gpt-oss-20b both 35/35.</li>
+                        <li><strong>v0.4 Evaluation harness:</strong> 35/35 was measured on the questions the prompt was tuned on, so the set grew to 102 with a 32-question holdout never used for tuning; runs log tokens, latency and cost to MLflow. gpt-oss-120b scored 70/70 on two dev runs and 32/32 on the holdout; gpt-oss-20b missed the ignored-instruction flag on the same two questions in all three runs, so 120b stays the default at about 2.7× the cost.</li>
                     </ul>
                     <div class="project-metrics">
-                        <span class="metric">35-question eval</span>
-                        <span class="metric">35/35 on two models</span>
+                        <span class="metric">102-question eval with holdout</span>
+                        <span class="metric">32/32 on holdout</span>
                         <span class="metric">No SQL from the model</span>
                     </div>
                     <div class="d-flex gap-2 flex-wrap mt-3">
