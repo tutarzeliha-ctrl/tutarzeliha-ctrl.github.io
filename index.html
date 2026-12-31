@@ -59,6 +59,7 @@
                         <span class="badge bg-info">Kafka</span>
                         <span class="badge bg-info">Debezium</span>
                         <span class="badge bg-info">DuckDB</span>
+                        <span class="badge bg-info">ClickHouse</span>
                         <span class="badge bg-info">Docker</span>
                         <span class="badge bg-info">PySpark</span>
                         <span class="badge bg-info">Databricks</span>
@@ -123,15 +124,16 @@
                             <i class="fas fa-stream"></i>
                         </div>
                         <h5>Real-Time CDC Lakehouse</h5>
-                        <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow (local Docker). Benchmarked, overloaded and crash-tested in the v2.0 series.</p>
+                        <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow (local Docker). Benchmarked, overloaded and crash-tested in the v2.0 series; v2.1 adds ClickHouse, reconciled with PostgreSQL.</p>
                         <div class="project-metrics">
                             <span class="metric">6.5× with micro-batching</span>
                             <span class="metric">Backlog held in Kafka</span>
                             <span class="metric">6,000/6,000 after crashes</span>
+                            <span class="metric">ClickHouse reconciled</span>
                         </div>
                         <div class="d-flex gap-2 flex-wrap mt-3">
                             <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse" target="_blank" class="btn btn-sm btn-outline-primary">GitHub →</a>
-                            <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v2.0.4" target="_blank" class="btn btn-sm btn-outline-secondary">v2.0.4 release</a>
+                            <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v2.1.0" target="_blank" class="btn btn-sm btn-outline-secondary">v2.1.0 release</a>
                         </div>
                     </div>
                 </div>
@@ -216,7 +218,7 @@
                         <h6 class="fw-bold mb-3"><i class="fas fa-layer-group text-primary"></i> Used in Projects</h6>
                         <ul class="list-unstyled">
                             <li>PostgreSQL, Debezium, Kafka</li>
-                            <li>DuckDB, Parquet, Docker</li>
+                            <li>DuckDB, ClickHouse, Parquet, Docker</li>
                             <li>PySpark, Streamlit, Git</li>
                         </ul>
                     </div>

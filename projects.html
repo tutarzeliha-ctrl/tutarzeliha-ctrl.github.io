@@ -39,7 +39,7 @@
                 <div class="project-card">
                     <div class="project-icon"><i class="fas fa-stream"></i></div>
                     <h5>Real-Time CDC Lakehouse</h5>
-                    <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker</p>
+                    <p class="small text-muted">PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker; since v2.1 also ClickHouse</p>
                     <ul class="small mb-3">
                         <li><strong>v1.0 CDC:</strong> transactional consumer; replaying the topic from the start produced no duplicate rows (verified live).</li>
                         <li><strong>v1.1 Analytics:</strong> dbt models, SCD2 snapshot and daily status history, reconciled with the published snapshot.</li>
@@ -52,6 +52,7 @@
                         <li><strong>v2.0.3 Backpressure:</strong> at 100 rows/s for 60 s the backlog stayed in Kafka (max lag 150 vs 1,844 one at a time) and consumer memory stayed at 47–53 MB.</li>
                         <li><strong>v2.0.4 Crash recovery:</strong> forced crashes at four points in the commit path, each predicted and passed; random process kills ended with 6,000/6,000 rows, no loss, no duplicates.</li>
                         <li><strong>Maintenance (Dec 2026):</strong> a test with the same order changed twice in one batch reproduced an internal error in DuckDB 0.10.0; DuckDB 2.0.1 passes it and the full suite (103 tests). CI also runs <code>ruff check</code> and <code>ruff format --check</code>.</li>
+                        <li><strong>v2.1 ClickHouse:</strong> a <code>ReplacingMergeTree</code> versioned by Kafka offset, with delete flags, fed by a Kafka engine table; missing orders backfilled from the Parquet snapshot at version 0 (a second run added nothing); reconciled against PostgreSQL with a full outer join: 7 of 7 orders, no differences. Not yet read by dbt or Airflow.</li>
                     </ul>
                     <div class="project-metrics">
                         <span class="metric">Debezium + Kafka CDC</span>
@@ -59,10 +60,11 @@
                         <span class="metric">Dead letters + slot alerts</span>
                         <span class="metric">6.5× with micro-batching</span>
                         <span class="metric">6,000/6,000 after crashes</span>
+                        <span class="metric">ClickHouse reconciled</span>
                     </div>
                     <div class="d-flex gap-2 flex-wrap mt-3">
                         <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse" target="_blank" class="btn btn-sm btn-primary">GitHub</a>
-                        <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v2.0.4" target="_blank" class="btn btn-sm btn-outline-primary">v2.0.4 release</a>
+                        <a href="https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse/releases/tag/v2.1.0" target="_blank" class="btn btn-sm btn-outline-primary">v2.1.0 release</a>
                         <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530941389451362304/" target="_blank" class="btn btn-sm btn-outline-primary">Demo video</a>
                     </div>
                 </div>
