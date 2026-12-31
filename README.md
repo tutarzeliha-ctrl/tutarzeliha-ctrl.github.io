@@ -16,7 +16,7 @@ Live site: https://tutarzeliha-ctrl.github.io
 
 ## Flagship projects
 
-- [realtime-cdc-lakehouse](https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse): PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker.
+- [realtime-cdc-lakehouse](https://github.com/tutarzeliha-ctrl/realtime-cdc-lakehouse): PostgreSQL → Debezium → Kafka → DuckDB/Parquet → dbt → Airflow, running locally in Docker; since v2.1 the same topic also feeds ClickHouse, reconciled with PostgreSQL.
 - [ecom-elt-platform](https://github.com/tutarzeliha-ctrl/ecom-elt-platform): Terraform → BigQuery → dbt → GitHub Actions on Google Cloud, with a MetricFlow metric layer and model serving, and the same least-privilege setup on Azure with keyless CI.
 - [ask-the-metrics](https://github.com/tutarzeliha-ctrl/ask-the-metrics): answers business questions from the dbt metric layer, with a 102-question eval set and a holdout never used for tuning.
 
